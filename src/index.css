@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rose-base: var(--base);
+  --color-rose-surface: var(--surface);
+  --color-rose-overlay: var(--overlay);
+  --color-rose-muted: var(--muted);
+  --color-rose-subtle: var(--subtle);
+  --color-rose-text: var(--text);
+  --color-rose-love: var(--love);
+  --color-rose-gold: var(--gold);
+  --color-rose-rose: var(--rose);
+  --color-rose-pine: var(--pine);
+  --color-rose-foam: var(--foam);
+  --color-rose-iris: var(--iris);
+}
+
+:root {
+  /* Default: Rosé Pine Dawn (Light) */
+  --base: #faf4ed;
+  --surface: #fffaf3;
+  --overlay: #f2e9e1;
+  --muted: #9893a5;
+  --subtle: #797593;
+  --text: #575279;
+  --love: #b4637a;
+  --gold: #ea9d34;
+  --rose: #d7827e;
+  --pine: #286983;
+  --foam: #56949f;
+  --iris: #907aa9;
+  
+  background-color: var(--base);
+  color: var(--text);
+}
+
+/* Explicit Light Mode Class */
+.light {
+  --base: #faf4ed;
+  --surface: #fffaf3;
+  --overlay: #f2e9e1;
+  --muted: #9893a5;
+  --subtle: #797593;
+  --text: #575279;
+  --love: #b4637a;
+  --gold: #ea9d34;
+  --rose: #d7827e;
+  --pine: #286983;
+  --foam: #56949f;
+  --iris: #907aa9;
+}
+
+/* Dark Mode Class (Moon) */
+.dark {
+  --base: #232136;
+  --surface: #2a273f;
+  --overlay: #393552;
+  --muted: #6e6a86;
+  --subtle: #908caa;
+  --text: #e0def4;
+  --love: #eb6f92;
+  --gold: #f6c177;
+  --rose: #ea9a97;
+  --pine: #3e8fb0;
+  --foam: #9ccfd8;
+  --iris: #c4a7e7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --base: #232136;
+    --surface: #2a273f;
+    --overlay: #393552;
+    --muted: #6e6a86;
+    --subtle: #908caa;
+    --text: #e0def4;
+    --love: #eb6f92;
+    --gold: #f6c177;
+    --rose: #ea9a97;
+    --pine: #3e8fb0;
+    --foam: #9ccfd8;
+    --iris: #c4a7e7;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
