@@ -14,7 +14,7 @@ describe('App - TODO List', () => {
     // O modal deve estar visível
     const modal = screen.getByRole('dialog')
     const titleInput = within(modal).getByPlaceholderText(/título/i)
-    const addButton = within(modal).getByRole('button', { name: /adicionar/i })
+    const addButton = within(modal).getByRole('button', { name: /^adicionar$/i })
 
     await user.type(titleInput, 'Minha primeira tarefa')
     await user.click(addButton)
@@ -31,7 +31,7 @@ describe('App - TODO List', () => {
     await user.click(screen.getByRole('button', { name: /nova tarefa/i }))
     const modal = screen.getByRole('dialog')
     await user.type(within(modal).getByPlaceholderText(/título/i), 'Tarefa para completar')
-    await user.click(within(modal).getByRole('button', { name: /adicionar/i }))
+    await user.click(within(modal).getByRole('button', { name: /^adicionar$/i }))
 
     const taskItem = screen.getByText('Tarefa para completar')
     const completeButton = screen.getByLabelText(/concluir tarefa/i)
@@ -47,7 +47,7 @@ describe('App - TODO List', () => {
     await user.click(screen.getByRole('button', { name: /nova tarefa/i }))
     const modal = screen.getByRole('dialog')
     await user.type(within(modal).getByPlaceholderText(/título/i), 'Tarefa para ocultar editar')
-    await user.click(within(modal).getByRole('button', { name: /adicionar/i }))
+    await user.click(within(modal).getByRole('button', { name: /^adicionar$/i }))
 
     expect(screen.getByLabelText(/editar tarefa/i)).toBeInTheDocument()
 
@@ -86,7 +86,7 @@ describe('App - TODO List', () => {
     await user.click(screen.getByRole('button', { name: /nova tarefa/i }))
     const modal = screen.getByRole('dialog')
     await user.type(within(modal).getByPlaceholderText(/título/i), 'Tarefa Original')
-    await user.click(within(modal).getByRole('button', { name: /adicionar/i }))
+    await user.click(within(modal).getByRole('button', { name: /^adicionar$/i }))
 
     const editButton = screen.getByLabelText(/editar tarefa/i)
     await user.click(editButton)
@@ -118,7 +118,7 @@ describe('App - TODO List', () => {
     const modal = screen.getByRole('dialog')
     await user.type(within(modal).getByPlaceholderText(/título/i), 'Task with Markdown')
     await user.type(within(modal).getByPlaceholderText(/descrição/i), '**Bold Text**')
-    await user.click(within(modal).getByRole('button', { name: /adicionar/i }))
+    await user.click(within(modal).getByRole('button', { name: /^adicionar$/i }))
 
     const boldText = screen.getByText('Bold Text')
     expect(boldText.tagName).toBe('STRONG')
@@ -131,7 +131,7 @@ describe('App - TODO List', () => {
     await user.click(screen.getByRole('button', { name: /nova tarefa/i }))
     const modal = screen.getByRole('dialog')
     await user.type(within(modal).getByPlaceholderText(/título/i), 'Tarefa Crítica')
-    await user.click(within(modal).getByRole('button', { name: /adicionar/i }))
+    await user.click(within(modal).getByRole('button', { name: /^adicionar$/i }))
 
     const removeButton = screen.getByLabelText(/remover tarefa/i)
     await user.click(removeButton)
@@ -152,7 +152,7 @@ describe('App - TODO List', () => {
       await user.click(screen.getByRole('button', { name: /nova tarefa/i }))
       const m = screen.getByRole('dialog')
       await user.type(within(m).getByPlaceholderText(/título/i), title)
-      await user.click(within(m).getByRole('button', { name: /adicionar/i }))
+      await user.click(within(m).getByRole('button', { name: /^adicionar$/i }))
     }
 
     const completeButtons = screen.getAllByLabelText(/concluir tarefa/i)
@@ -173,14 +173,14 @@ describe('App - TODO List', () => {
     let m = screen.getByRole('dialog')
     await user.type(within(m).getByPlaceholderText(/título/i), 'Estudar React')
     await user.type(within(m).getByPlaceholderText(/tags/i), 'estudo')
-    await user.click(within(m).getByRole('button', { name: /adicionar/i }))
+    await user.click(within(m).getByRole('button', { name: /^adicionar$/i }))
 
     // Tarefa 2: lazer
     await user.click(screen.getByRole('button', { name: /nova tarefa/i }))
     m = screen.getByRole('dialog')
     await user.type(within(m).getByPlaceholderText(/título/i), 'Ver Filme')
     await user.type(within(m).getByPlaceholderText(/tags/i), 'lazer')
-    await user.click(within(m).getByRole('button', { name: /adicionar/i }))
+    await user.click(within(m).getByRole('button', { name: /^adicionar$/i }))
 
     const studyTag = screen.getAllByText(/estudo/i)[0]
     await user.click(studyTag)
@@ -200,7 +200,7 @@ describe('App - TODO List', () => {
     const m = screen.getByRole('dialog')
     await user.type(within(m).getByPlaceholderText(/título/i), 'Comprar Leite')
     await user.type(within(m).getByPlaceholderText(/descrição/i), 'No mercado')
-    await user.click(within(m).getByRole('button', { name: /adicionar/i }))
+    await user.click(within(m).getByRole('button', { name: /^adicionar$/i }))
 
     const searchInput = screen.getByPlaceholderText(/pesquisar/i)
     await user.type(searchInput, 'Leite')
@@ -221,7 +221,7 @@ describe('App - TODO List', () => {
     const m = screen.getByRole('dialog')
     await user.type(within(m).getByPlaceholderText(/título/i), 'Tarefa Hoje')
     await user.type(within(m).getByLabelText(/término/i), today)
-    await user.click(within(m).getByRole('button', { name: /adicionar/i }))
+    await user.click(within(m).getByRole('button', { name: /^adicionar$/i }))
 
     await user.click(screen.getByRole('button', { name: /hoje/i }))
     expect(screen.getByText('Tarefa Hoje')).toBeInTheDocument()
@@ -256,12 +256,12 @@ describe('App - TODO List', () => {
     await user.click(screen.getByRole('button', { name: /nova tarefa/i }))
     let m = screen.getByRole('dialog')
     await user.type(within(m).getByPlaceholderText(/título/i), 'Task 1')
-    await user.click(within(m).getByRole('button', { name: /adicionar/i }))
+    await user.click(within(m).getByRole('button', { name: /^adicionar$/i }))
 
     await user.click(screen.getByRole('button', { name: /nova tarefa/i }))
     m = screen.getByRole('dialog')
     await user.type(within(m).getByPlaceholderText(/título/i), 'Task 2')
-    await user.click(within(m).getByRole('button', { name: /adicionar/i }))
+    await user.click(within(m).getByRole('button', { name: /^adicionar$/i }))
 
     const completeButtons = screen.getAllByLabelText(/concluir tarefa/i)
     await user.click(completeButtons[0])
@@ -274,11 +274,61 @@ describe('App - TODO List', () => {
     expect(screen.getByText('2')).toBeInTheDocument() // Total
     
     // Verificar que o texto Concluídas aparece no dashboard
+    // Use getAll because we have multiple "Concluídas" (sidebar button and dashboard card)
     const completedLabels = screen.getAllByText(/concluídas/i)
     expect(completedLabels.length).toBeGreaterThan(0)
     
     // Verificar os números (1 concluída, 1 pendente)
     const counts = screen.getAllByText('1')
     expect(counts.length).toBeGreaterThanOrEqual(2)
+  })
+
+  it('should add a task with high priority and verify its badge', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: /nova tarefa/i }))
+    const m = screen.getByRole('dialog')
+    await user.type(within(m).getByPlaceholderText(/título/i), 'Tarefa Urgente')
+    
+    // Selecionar prioridade Alta
+    const highPriorityButton = within(m).getByRole('button', { name: /alta/i })
+    await user.click(highPriorityButton)
+    
+    await user.click(within(m).getByRole('button', { name: /^adicionar$/i }))
+
+    expect(screen.getByText('Tarefa Urgente')).toBeInTheDocument()
+    expect(screen.getByText(/alta/i)).toBeInTheDocument()
+  })
+
+  it('should add subtasks to a task and toggle them', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: /nova tarefa/i }))
+    const m = screen.getByRole('dialog')
+    await user.type(within(m).getByPlaceholderText(/título/i), 'Comprar Mantimentos')
+    
+    // Adicionar sub-tarefa 1
+    const subtaskInput = within(m).getByPlaceholderText(/adicionar sub-tarefa/i)
+    const addSubtaskButton = within(m).getByLabelText(/adicionar sub-tarefa/i)
+    
+    await user.type(subtaskInput, 'Maçãs')
+    await user.click(addSubtaskButton)
+    
+    await user.type(subtaskInput, 'Bananas')
+    await user.click(addSubtaskButton)
+    
+    await user.click(within(m).getByRole('button', { name: /^adicionar$/i }))
+
+    expect(screen.getByText('Maçãs')).toBeInTheDocument()
+    expect(screen.getByText('Bananas')).toBeInTheDocument()
+
+    // Marcar sub-tarefa como concluída
+    const checkbox = screen.getByLabelText(/marcar bananas como concluída/i)
+    await user.click(checkbox)
+    
+    // Verificamos se o estilo de riscado foi aplicado (ou se o botão mudou para desmarcar)
+    expect(screen.getByLabelText(/desmarcar bananas/i)).toBeInTheDocument()
   })
 })
