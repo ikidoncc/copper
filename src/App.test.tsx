@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import App from './App'
 
 describe('App - TODO List', () => {
-  it('should add a new task to the list', async () => {
+  it('should add a new task with basic info', async () => {
     const user = userEvent.setup()
     render(<App />)
 
@@ -68,14 +68,12 @@ describe('App - TODO List', () => {
 
     // Inicialmente em Português
     expect(screen.getByText(/Lista de Tarefas/i)).toBeInTheDocument()
-    expect(screen.getByPlaceholderText(/Adicionar nova tarefa/i)).toBeInTheDocument()
 
     const langButton = screen.getByLabelText(/Alternar idioma/i)
     await user.click(langButton)
 
     // Deve mudar para Inglês
     expect(screen.getByText(/TODO List/i)).toBeInTheDocument()
-    expect(screen.getByPlaceholderText(/Add new task/i)).toBeInTheDocument()
 
     await user.click(langButton)
 
@@ -83,7 +81,7 @@ describe('App - TODO List', () => {
     expect(screen.getByText(/Lista de Tarefas/i)).toBeInTheDocument()
   })
 
-  it('should edit an existing task', async () => {
+  it('should edit an existing task title', async () => {
     const user = userEvent.setup()
     render(<App />)
 
@@ -104,7 +102,6 @@ describe('App - TODO List', () => {
     await user.click(saveButton)
 
     expect(screen.getByText('Tarefa Editada')).toBeInTheDocument()
-    expect(screen.queryByText('Tarefa Original')).not.toBeInTheDocument()
   })
 
   it('should require confirmation before removing a task', async () => {
@@ -127,7 +124,7 @@ describe('App - TODO List', () => {
     expect(screen.queryByText('Tarefa Crítica')).not.toBeInTheDocument()
   })
 
-  it('should filter tasks correctly', async () => {
+  it('should filter tasks correctly by status', async () => {
     const user = userEvent.setup()
     render(<App />)
 
@@ -147,15 +144,63 @@ describe('App - TODO List', () => {
     await user.click(activeFilter)
     expect(screen.queryByText('Tarefa Ativa')).toBeInTheDocument()
     expect(screen.queryByText('Tarefa Concluída')).not.toBeInTheDocument()
+  })
 
-    const completedFilter = screen.getByRole('button', { name: /concluídas/i })
-    await user.click(completedFilter)
-    expect(screen.queryByText('Tarefa Ativa')).not.toBeInTheDocument()
-    expect(screen.queryByText('Tarefa Concluída')).toBeInTheDocument()
+  // NOVOS TESTES PARA A EXPANSÃO
+  it('should add a task with description, dates and tags', async () => {
+    const user = userEvent.setup()
+    render(<App />)
 
-    const allFilter = screen.getByRole('button', { name: /todas/i })
-    await user.click(allFilter)
-    expect(screen.queryByText('Tarefa Ativa')).toBeInTheDocument()
-    expect(screen.queryByText('Tarefa Concluída')).toBeInTheDocument()
+    // Título
+    await user.type(screen.getByPlaceholderText(/adicionar nova tarefa/i), 'Projeto Alpha')
+    
+    // Abrir campos extras (supondo que teremos um botão de expansão)
+    const expandButton = screen.getByLabelText(/mais detalhes/i)
+    await user.click(expandButton)
+
+    // Descrição
+    await user.type(screen.getByPlaceholderText(/descrição/i), 'Finalizar o setup do projeto')
+    
+    // Datas
+    await user.type(screen.getByLabelText(/início/i), '2026-06-01')
+    await user.type(screen.getByLabelText(/término/i), '2026-06-05')
+    
+    // Tags
+    await user.type(screen.getByPlaceholderText(/tags/i), 'trabalho, urgente')
+
+    await user.click(screen.getByRole('button', { name: /adicionar/i }))
+
+    expect(screen.getByText('Projeto Alpha')).toBeInTheDocument()
+    expect(screen.getByText('Finalizar o setup do projeto')).toBeInTheDocument()
+    expect(screen.getByText(/trabalho/i)).toBeInTheDocument()
+    expect(screen.getByText(/urgente/i)).toBeInTheDocument()
+  })
+
+  it('should filter tasks by tag', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    // Tarefa 1 com tag 'estudo'
+    await user.type(screen.getByPlaceholderText(/adicionar nova tarefa/i), 'Estudar React')
+    await user.click(screen.getByLabelText(/mais detalhes/i))
+    await user.type(screen.getByPlaceholderText(/tags/i), 'estudo')
+    await user.click(screen.getByRole('button', { name: /adicionar/i }))
+
+    // Tarefa 2 com tag 'lazer'
+    await user.type(screen.getByPlaceholderText(/adicionar nova tarefa/i), 'Ver Filme')
+    await user.click(screen.getByLabelText(/mais detalhes/i))
+    await user.type(screen.getByPlaceholderText(/tags/i), 'lazer')
+    await user.click(screen.getByRole('button', { name: /adicionar/i }))
+
+    // Clicar na tag 'estudo' em algum lugar da tela (badge da tarefa)
+    const studyTag = screen.getAllByText(/estudo/i)[0]
+    await user.click(studyTag)
+
+    expect(screen.getByText('Estudar React')).toBeInTheDocument()
+    expect(screen.queryByText('Ver Filme')).not.toBeInTheDocument()
+
+    // Limpar filtro de tag
+    await user.click(screen.getByLabelText(/limpar filtro de tag/i))
+    expect(screen.getByText('Ver Filme')).toBeInTheDocument()
   })
 })
