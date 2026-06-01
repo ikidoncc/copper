@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Sun, Moon, Trash2, Edit2, Check, X, AlertTriangle, Circle, CheckCircle2, Languages, Tag, Calendar, LayoutList, Search, Clock, History, CalendarClock, Plus } from 'lucide-react'
+import { Sun, Moon, Trash2, Edit2, Check, X, AlertTriangle, Circle, CheckCircle2, Languages, Tag, Calendar, LayoutList, Search, Clock, History, CalendarClock, Plus, Menu as MenuIcon } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 
 interface Task {
@@ -48,7 +48,8 @@ const translations = {
     tagsPlaceholder: 'Tags (separadas por vírgula)',
     clearTagFilter: 'Limpar filtro de tag',
     searchPlaceholder: 'Pesquisar...',
-    newTask: 'Nova Tarefa'
+    newTask: 'Nova Tarefa',
+    menu: 'Menu'
   },
   en: {
     title: 'TODO List',
@@ -81,13 +82,15 @@ const translations = {
     tagsPlaceholder: 'Tags (comma separated)',
     clearTagFilter: 'Clear tag filter',
     searchPlaceholder: 'Search...',
-    newTask: 'New Task'
+    newTask: 'New Task',
+    menu: 'Menu'
   }
 }
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([])
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   
   // Create state
   const [inputValue, setInputValue] = useState('')
@@ -124,6 +127,11 @@ function App() {
     root.classList.remove('light', 'dark')
     root.classList.add(theme)
   }, [theme])
+
+  // Close mobile menu on filter change
+  useEffect(() => {
+    setIsMobileMenuOpen(false)
+  }, [filter, activeTag])
 
   const toggleTheme = () => {
     setTheme(theme === 'light' ? 'dark' : 'light')
@@ -228,13 +236,28 @@ function App() {
   })
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-rose-base text-rose-text font-sans transition-colors duration-300">
+    <div className="flex h-screen w-full overflow-hidden bg-rose-base text-rose-text font-sans transition-colors duration-300 relative">
+      {/* MOBILE OVERLAY */}
+      {isMobileMenuOpen && (
+        <div 
+          className="fixed inset-0 bg-rose-base/60 backdrop-blur-sm z-40 lg:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
       {/* SIDEBAR */}
-      <aside className="w-64 bg-rose-surface border-r border-rose-overlay flex flex-col shrink-0">
-        <div className="p-6 border-b border-rose-overlay">
+      <aside className={`
+        fixed inset-y-0 left-0 z-50 w-64 bg-rose-surface border-r border-rose-overlay flex flex-col shrink-0 transition-transform duration-300 ease-in-out
+        lg:relative lg:translate-x-0
+        ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
+      `}>
+        <div className="p-6 border-b border-rose-overlay flex justify-between items-center">
           <h1 className="text-2xl font-bold text-rose-iris tracking-tight flex items-center gap-2">
             <LayoutList size={24} /> {t.title}
           </h1>
+          <button className="lg:hidden p-1 text-rose-subtle" onClick={() => setIsMobileMenuOpen(false)}>
+            <X size={20} />
+          </button>
         </div>
 
         <nav className="flex-1 overflow-y-auto p-4 space-y-2">
@@ -282,7 +305,15 @@ function App() {
       {/* MAIN CONTENT */}
       <main className="flex-1 flex flex-col overflow-hidden">
         {/* Header */}
-        <header className="p-6 border-b border-rose-overlay bg-rose-base/50 backdrop-blur-md flex items-center gap-4 shrink-0">
+        <header className="p-4 lg:p-6 border-b border-rose-overlay bg-rose-base/50 backdrop-blur-md flex items-center gap-2 lg:gap-4 shrink-0">
+          <button 
+            className="lg:hidden p-2 text-rose-subtle hover:bg-rose-surface rounded-xl transition-colors"
+            onClick={() => setIsMobileMenuOpen(true)}
+            aria-label={t.menu}
+          >
+            <MenuIcon size={24} />
+          </button>
+
           <div className="relative flex-1">
             <div className="absolute left-3 top-1/2 -translate-y-1/2 text-rose-muted">
               <Search size={18} />
@@ -298,7 +329,7 @@ function App() {
           <button
             onClick={() => setIsCreateModalOpen(true)}
             aria-label={t.newTask}
-            className="p-2.5 bg-rose-pine text-rose-base rounded-xl hover:bg-rose-foam transition-colors shadow-lg shadow-rose-pine/20 flex items-center gap-2 font-bold px-6 shrink-0"
+            className="p-2.5 bg-rose-pine text-rose-base rounded-xl hover:bg-rose-foam transition-colors shadow-lg shadow-rose-pine/20 flex items-center gap-2 font-bold px-4 lg:px-6 shrink-0"
           >
             <Plus size={20} />
             <span className="hidden md:inline">{t.newTask}</span>
@@ -306,7 +337,7 @@ function App() {
         </header>
 
         {/* Content Area */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-4 lg:p-6">
           <div className="max-w-4xl mx-auto space-y-6">
             {activeTag && (
               <div className="flex items-center gap-2 px-4 py-1.5 bg-rose-pine/10 text-rose-pine text-xs rounded-full border border-rose-pine/20 self-start w-fit">
