@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Sun, Moon, Trash2, Edit2, Check, X, AlertTriangle, Circle, CheckCircle2, Languages, ChevronDown, ChevronUp, Tag, Calendar, LayoutList } from 'lucide-react'
+import { Sun, Moon, Trash2, Edit2, Check, X, AlertTriangle, Circle, CheckCircle2, Languages, ChevronDown, ChevronUp, Tag, Calendar, LayoutList, Search } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 
 interface Task {
@@ -42,7 +42,8 @@ const translations = {
     startDate: 'Início',
     endDate: 'Término',
     tagsPlaceholder: 'Tags (separadas por vírgula)',
-    clearTagFilter: 'Limpar filtro de tag'
+    clearTagFilter: 'Limpar filtro de tag',
+    searchPlaceholder: 'Pesquisar por título, descrição, tag ou data...'
   },
   en: {
     title: 'TODO List',
@@ -69,7 +70,8 @@ const translations = {
     startDate: 'Start',
     endDate: 'End',
     tagsPlaceholder: 'Tags (comma separated)',
-    clearTagFilter: 'Clear tag filter'
+    clearTagFilter: 'Clear tag filter',
+    searchPlaceholder: 'Search by title, description, tag or date...'
   }
 }
 
@@ -81,6 +83,8 @@ function App() {
   const [endDateValue, setEndDateValue] = useState('')
   const [tagsValue, setTagsValue] = useState('')
   const [isExpanded, setIsExpanded] = useState(false)
+  
+  const [searchValue, setSearchValue] = useState('')
   
   const [editingId, setEditingId] = useState<number | null>(null)
   const [editingTitle, setEditingTitle] = useState('')
@@ -188,7 +192,18 @@ function App() {
   const filteredTasks = tasks.filter((task) => {
     const matchesStatus = filter === 'all' ? true : filter === 'active' ? !task.completed : task.completed
     const matchesTag = activeTag ? task.tags.includes(activeTag) : true
-    return matchesStatus && matchesTag
+    
+    const searchLower = searchValue.toLowerCase().trim()
+    const matchesSearch = searchLower === '' ? true : (
+      task.title.toLowerCase().includes(searchLower) ||
+      (task.description || '').toLowerCase().includes(searchLower) ||
+      task.tags.some(tag => tag.toLowerCase().includes(searchLower)) ||
+      (task.startDate || '').includes(searchLower) ||
+      (task.endDate || '').includes(searchLower) ||
+      (task.completionDate || '').includes(searchLower)
+    )
+    
+    return matchesStatus && matchesTag && matchesSearch
   })
 
   return (
@@ -279,6 +294,19 @@ function App() {
               />
             </div>
           )}
+        </div>
+
+        <div className="relative mb-6">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-rose-muted">
+            <Search size={18} />
+          </div>
+          <input
+            type="text"
+            placeholder={t.searchPlaceholder}
+            value={searchValue}
+            onChange={(e) => setSearchValue(e.target.value)}
+            className="w-full pl-10 pr-4 py-2 rounded-lg bg-rose-surface border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors text-sm"
+          />
         </div>
 
         <div className="flex flex-col items-center gap-4 mb-8">

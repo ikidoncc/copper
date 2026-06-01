@@ -100,7 +100,7 @@ describe('App - TODO List', () => {
     await user.type(editInput, 'Tarefa Editada')
 
     // Editar Descrição
-    const editDesc = screen.getByPlaceholderText(/descrição/i)
+    const editDesc = screen.getByPlaceholderText(/^descrição$/i)
     await user.type(editDesc, 'Nova Descrição')
 
     // Editar Tags
@@ -122,10 +122,10 @@ describe('App - TODO List', () => {
 
     await user.type(screen.getByPlaceholderText(/adicionar nova tarefa/i), 'Task with Markdown')
     await user.click(screen.getByLabelText(/mais detalhes/i))
-    await user.type(screen.getByPlaceholderText(/descrição/i), '**Bold Text** and *Italic Text*')
+    await user.type(screen.getByPlaceholderText(/^descrição$/i), '**Bold Text** and *Italic Text*')
     await user.click(screen.getByRole('button', { name: /adicionar/i }))
 
-    // Verifica se os elementos markdown estão presentes (via seletores de tag se possível, ou apenas verificando o texto)
+    // Verifica se os elementos markdown estão presentes
     const boldText = screen.getByText('Bold Text')
     expect(boldText.tagName).toBe('STRONG')
     
@@ -188,7 +188,7 @@ describe('App - TODO List', () => {
     await user.click(expandButton)
 
     // Descrição
-    await user.type(screen.getByPlaceholderText(/descrição/i), 'Finalizar o setup do projeto')
+    await user.type(screen.getByPlaceholderText(/^descrição$/i), 'Finalizar o setup do projeto')
     
     // Datas
     await user.type(screen.getByLabelText(/início/i), '2026-06-01')
@@ -231,5 +231,50 @@ describe('App - TODO List', () => {
     // Limpar filtro de tag
     await user.click(screen.getByLabelText(/limpar filtro de tag/i))
     expect(screen.getByText('Ver Filme')).toBeInTheDocument()
+  })
+
+  it('should search tasks by title, description, tag or date', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    // Adicionar tarefa 1
+    await user.type(screen.getByPlaceholderText(/adicionar nova tarefa/i), 'Comprar Leite')
+    await user.click(screen.getByLabelText(/mais detalhes/i))
+    await user.type(screen.getByPlaceholderText(/^descrição$/i), 'Ir ao mercado de manhã')
+    await user.type(screen.getByLabelText(/início/i), '2026-06-10')
+    await user.type(screen.getByPlaceholderText(/tags/i), 'casa')
+    await user.click(screen.getByRole('button', { name: /adicionar/i }))
+
+    // Adicionar tarefa 2
+    await user.type(screen.getByPlaceholderText(/adicionar nova tarefa/i), 'Estudar Vitest')
+    await user.click(screen.getByLabelText(/mais detalhes/i))
+    await user.type(screen.getByPlaceholderText(/^descrição$/i), 'Praticar TDD')
+    await user.type(screen.getByPlaceholderText(/tags/i), 'estudo')
+    await user.click(screen.getByRole('button', { name: /adicionar/i }))
+
+    const searchInput = screen.getByPlaceholderText(/pesquisar/i)
+
+    // Pesquisar por título
+    await user.type(searchInput, 'Leite')
+    expect(screen.getByText('Comprar Leite')).toBeInTheDocument()
+    expect(screen.queryByText('Estudar Vitest')).not.toBeInTheDocument()
+
+    // Pesquisar por descrição
+    await user.clear(searchInput)
+    await user.type(searchInput, 'Praticar')
+    expect(screen.getByText('Estudar Vitest')).toBeInTheDocument()
+    expect(screen.queryByText('Comprar Leite')).not.toBeInTheDocument()
+
+    // Pesquisar por tag
+    await user.clear(searchInput)
+    await user.type(searchInput, 'casa')
+    expect(screen.getByText('Comprar Leite')).toBeInTheDocument()
+    expect(screen.queryByText('Estudar Vitest')).not.toBeInTheDocument()
+
+    // Pesquisar por data
+    await user.clear(searchInput)
+    await user.type(searchInput, '2026-06-10')
+    expect(screen.getByText('Comprar Leite')).toBeInTheDocument()
+    expect(screen.queryByText('Estudar Vitest')).not.toBeInTheDocument()
   })
 })

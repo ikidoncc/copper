@@ -31,6 +31,7 @@ Para cada nova funcionalidade, seguiremos o ciclo **Red-Green-Refactor**:
 6.  [x] Filtrar tarefas (Status e Tags).
 7.  [x] Suporte a multi-idioma (Português/Inglês).
 8.  [x] Suporte a Markdown na descrição das tarefas.
+9.  [x] Pesquisa global (Título, Descrição, Tag, Data).
 
 ## 🚀 Como Executar
 
@@ -63,3 +64,4 @@ Os testes devem ser criados no diretório `src/components/ComponentName/__tests_
 - **Regra de Negócio:** O botão de editar tarefas fica oculto quando a tarefa está marcada como concluída.
 - **Internacionalização:** O sistema suporta PT e EN, com o Português como idioma padrão.
 - **Markdown:** As descrições das tarefas suportam formatação Markdown (negrito, itálico, listas, etc).
+- **Pesquisa:** A pesquisa é insensível a maiúsculas/minúsculas e abrange quase todos os campos da tarefa.
