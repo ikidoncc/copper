@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
   --color-rose-base: var(--base);
@@ -87,4 +88,23 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+}
+
+/* Customizing Prose for Rosé Pine */
+.prose {
+  --tw-prose-body: var(--subtle);
+  --tw-prose-headings: var(--text);
+  --tw-prose-links: var(--pine);
+  --tw-prose-bold: var(--text);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--overlay);
+  --tw-prose-quotes: var(--subtle);
+  --tw-prose-quote-borders: var(--overlay);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--text);
+  --tw-prose-pre-code: var(--text);
+  --tw-prose-pre-bg: var(--overlay);
+  --tw-prose-th-borders: var(--overlay);
+  --tw-prose-td-borders: var(--overlay);
 }

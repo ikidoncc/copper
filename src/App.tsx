@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Sun, Moon, Trash2, Edit2, Check, X, AlertTriangle, Circle, CheckCircle2, Languages, ChevronDown, ChevronUp, Tag, Calendar, LayoutList, Search } from 'lucide-react'
+import { Sun, Moon, Trash2, Edit2, Check, X, AlertTriangle, Circle, CheckCircle2, Languages, ChevronDown, ChevronUp, Tag, Calendar, LayoutList, Search, Clock, History, CalendarClock } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 
 interface Task {
@@ -13,7 +13,7 @@ interface Task {
   completed: boolean
 }
 
-type Filter = 'all' | 'active' | 'completed'
+type Filter = 'all' | 'active' | 'completed' | 'today' | 'overdue' | 'upcoming'
 type Language = 'pt' | 'en'
 
 const translations = {
@@ -24,6 +24,9 @@ const translations = {
     all: 'Todas',
     active: 'Ativas',
     completed: 'Concluídas',
+    today: 'Hoje',
+    overdue: 'Atrasadas',
+    upcoming: 'Próximas',
     deleteConfirm: 'Excluir "{task}"?',
     confirm: 'Confirmar',
     cancel: 'Cancelar',
@@ -52,6 +55,9 @@ const translations = {
     all: 'All',
     active: 'Active',
     completed: 'Completed',
+    today: 'Today',
+    overdue: 'Overdue',
+    upcoming: 'Upcoming',
     deleteConfirm: 'Delete "{task}"?',
     confirm: 'Confirm',
     cancel: 'Cancel',
@@ -190,7 +196,15 @@ function App() {
   }
 
   const filteredTasks = tasks.filter((task) => {
-    const matchesStatus = filter === 'all' ? true : filter === 'active' ? !task.completed : task.completed
+    const todayStr = new Date().toISOString().split('T')[0]
+    
+    let matchesStatus = true
+    if (filter === 'active') matchesStatus = !task.completed
+    else if (filter === 'completed') matchesStatus = task.completed
+    else if (filter === 'today') matchesStatus = task.endDate === todayStr
+    else if (filter === 'overdue') matchesStatus = !task.completed && task.endDate ? task.endDate < todayStr : false
+    else if (filter === 'upcoming') matchesStatus = !task.completed && task.endDate ? task.endDate > todayStr : false
+    
     const matchesTag = activeTag ? task.tags.includes(activeTag) : true
     
     const searchLower = searchValue.toLowerCase().trim()
@@ -310,21 +324,25 @@ function App() {
         </div>
 
         <div className="flex flex-col items-center gap-4 mb-8">
-          <div className="flex justify-center gap-2">
-            {(['all', 'active', 'completed'] as Filter[]).map((f) => (
-              <button
-                key={f}
-                onClick={() => setFilter(f)}
-                className={`px-4 py-1 text-sm rounded-full transition-colors ${
-                  filter === f 
-                    ? 'bg-rose-iris text-rose-base' 
-                    : 'bg-rose-surface text-rose-subtle hover:text-rose-text border border-rose-muted/20'
-                }`}
-                aria-label={t[f as keyof typeof t] as string}
-              >
-                {t[f as keyof typeof t] as string}
-              </button>
-            ))}
+          <div className="flex flex-wrap justify-center gap-2">
+            {(['all', 'active', 'completed', 'today', 'overdue', 'upcoming'] as Filter[]).map((f) => {
+              const Icon = f === 'today' ? Clock : f === 'overdue' ? History : f === 'upcoming' ? CalendarClock : LayoutList
+              return (
+                <button
+                  key={f}
+                  onClick={() => setFilter(f)}
+                  className={`px-4 py-1.5 text-xs rounded-full transition-colors flex items-center gap-2 ${
+                    filter === f 
+                      ? 'bg-rose-iris text-rose-base' 
+                      : 'bg-rose-surface text-rose-subtle hover:text-rose-text border border-rose-muted/20 shadow-sm'
+                  }`}
+                  aria-label={t[f as keyof typeof t] as string}
+                >
+                  {f !== 'all' && f !== 'active' && f !== 'completed' && <Icon size={14} />}
+                  {t[f as keyof typeof t] as string}
+                </button>
+              )
+            })}
           </div>
 
           {activeTag && (
@@ -468,7 +486,9 @@ function App() {
                         <span className="flex items-center gap-1"><Calendar size={12} /> {task.startDate}</span>
                       )}
                       {task.endDate && (
-                        <span className="flex items-center gap-1"><LayoutList size={12} /> {task.endDate}</span>
+                        <span className={`flex items-center gap-1 ${!task.completed && task.endDate < new Date().toISOString().split('T')[0] ? 'text-rose-love' : ''}`}>
+                          <LayoutList size={12} /> {task.endDate}
+                        </span>
                       )}
                       {task.completionDate && (
                         <span className="flex items-center gap-1 text-rose-foam"><Check size={12} /> {task.completionDate}</span>

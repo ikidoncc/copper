@@ -6,7 +6,7 @@ Este projeto é uma aplicação de lista de tarefas (TODO List) desenvolvida uti
 
 - **Frontend:** React 19
 - **Build Tool:** Vite
-- **Estilização:** Tailwind CSS v4 (Rosé Pine Theme)
+- **Estilização:** Tailwind CSS v4 (Rosé Pine Theme + Typography)
 - **Ícones:** Lucide React
 - **Markdown:** React Markdown
 - **Linguagem:** TypeScript
@@ -28,9 +28,9 @@ Para cada nova funcionalidade, seguiremos o ciclo **Red-Green-Refactor**:
 3.  [x] Marcar tarefa como concluída (Data de conclusão automática).
 4.  [x] Remover uma tarefa (com confirmação).
 5.  [x] Editar uma tarefa (Todos os campos suportados).
-6.  [x] Filtrar tarefas (Status e Tags).
+6.  [x] Filtrar tarefas (Status, Tags e Datas: Hoje, Atrasadas, Próximas).
 7.  [x] Suporte a multi-idioma (Português/Inglês).
-8.  [x] Suporte a Markdown na descrição das tarefas.
+8.  [x] Suporte a Markdown estilizado na descrição das tarefas.
 9.  [x] Pesquisa global (Título, Descrição, Tag, Data).
 
 ## 🚀 Como Executar
@@ -63,5 +63,5 @@ Os testes devem ser criados no diretório `src/components/ComponentName/__tests_
 - Garanta que todos os testes passem antes de solicitar uma nova implementação.
 - **Regra de Negócio:** O botão de editar tarefas fica oculto quando a tarefa está marcada como concluída.
 - **Internacionalização:** O sistema suporta PT e EN, com o Português como idioma padrão.
-- **Markdown:** As descrições das tarefas suportam formatação Markdown (negrito, itálico, listas, etc).
-- **Pesquisa:** A pesquisa é insensível a maiúsculas/minúsculas e abrange quase todos os campos da tarefa.
+- **Markdown:** As descrições das tarefas suportam formatação Markdown estilizada com `@tailwindcss/typography`.
+- **Filtros Avançados:** Filtros dinâmicos baseados em datas relativas (Hoje, Ontem/Atrasadas, Amanhã+/Próximas).

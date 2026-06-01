@@ -277,4 +277,47 @@ describe('App - TODO List', () => {
     expect(screen.getByText('Comprar Leite')).toBeInTheDocument()
     expect(screen.queryByText('Estudar Vitest')).not.toBeInTheDocument()
   })
+
+  it('should filter tasks by date presets (Today, Overdue, Upcoming)', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    
+    const today = new Date().toISOString().split('T')[0]
+    const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0]
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0]
+
+    // Adicionar tarefa de Hoje
+    await user.type(screen.getByPlaceholderText(/adicionar nova tarefa/i), 'Tarefa Hoje')
+    await user.click(screen.getByLabelText(/mais detalhes/i))
+    await user.type(screen.getByLabelText(/término/i), today)
+    await user.click(screen.getByRole('button', { name: /adicionar/i }))
+
+    // Adicionar tarefa Atrasada
+    await user.type(screen.getByPlaceholderText(/adicionar nova tarefa/i), 'Tarefa Ontem')
+    await user.click(screen.getByLabelText(/mais detalhes/i))
+    await user.type(screen.getByLabelText(/término/i), yesterday)
+    await user.click(screen.getByRole('button', { name: /adicionar/i }))
+
+    // Adicionar tarefa Próxima
+    await user.type(screen.getByPlaceholderText(/adicionar nova tarefa/i), 'Tarefa Amanhã')
+    await user.click(screen.getByLabelText(/mais detalhes/i))
+    await user.type(screen.getByLabelText(/término/i), tomorrow)
+    await user.click(screen.getByRole('button', { name: /adicionar/i }))
+
+    // Testar filtro "Hoje"
+    await user.click(screen.getByRole('button', { name: /hoje/i }))
+    expect(screen.getByText('Tarefa Hoje')).toBeInTheDocument()
+    expect(screen.queryByText('Tarefa Ontem')).not.toBeInTheDocument()
+    expect(screen.queryByText('Tarefa Amanhã')).not.toBeInTheDocument()
+
+    // Testar filtro "Atrasadas"
+    await user.click(screen.getByRole('button', { name: /atrasadas/i }))
+    expect(screen.getByText('Tarefa Ontem')).toBeInTheDocument()
+    expect(screen.queryByText('Tarefa Hoje')).not.toBeInTheDocument()
+
+    // Testar filtro "Próximas"
+    await user.click(screen.getByRole('button', { name: /próximas/i }))
+    expect(screen.getByText('Tarefa Amanhã')).toBeInTheDocument()
+    expect(screen.queryByText('Tarefa Hoje')).not.toBeInTheDocument()
+  })
 })
