@@ -23,15 +23,16 @@ Para cada nova funcionalidade, seguiremos o ciclo **Red-Green-Refactor**:
 
 ## 📋 Requisitos do Projeto
 
-1.  [x] Adicionar uma nova tarefa via Modal (Título, Descrição, Datas, Tags).
-2.  [x] Listar tarefas existentes com layout de cards.
-3.  [x] Marcar tarefa como concluída (Data de conclusão automática).
-4.  [x] Remover uma tarefa (com confirmação).
-5.  [x] Editar uma tarefa (Interface integrada ao card).
-6.  [x] Filtrar tarefas (Status, Tags e Datas: Hoje, Atrasadas, Próximas).
-7.  [x] Suporte a multi-idioma (Português/Inglês).
-8.  [x] Suporte a Markdown estilizado na descrição das tarefas.
-9.  [x] Pesquisa global (Título, Descrição, Tag, Data).
+1.  [x] Layout Dashboard com Sidebar lateral (Navegação/Filtros).
+2.  [x] Adicionar uma nova tarefa via Modal (Título, Descrição, Datas, Tags).
+3.  [x] Listar tarefas existentes com layout de cards modernos.
+4.  [x] Marcar tarefa como concluída (Data de conclusão automática).
+5.  [x] Remover uma tarefa (com confirmação detalhada).
+6.  [x] Editar uma tarefa (Interface integrada ao card).
+7.  [x] Filtrar tarefas (Status, Tags e Datas: Hoje, Atrasadas, Próximas).
+8.  [x] Suporte a multi-idioma (Português/Inglês).
+9.  [x] Suporte a Markdown estilizado na descrição das tarefas.
+10. [x] Pesquisa global (Título, Descrição, Tag, Data).
 
 ## 🚀 Como Executar
 
@@ -62,6 +63,6 @@ Os testes devem ser criados no diretório `src/components/ComponentName/__tests_
 - Utilize `user-event` para simular interações do usuário.
 - Garanta que todos os testes passem antes de solicitar uma nova implementação.
 - **Regra de Negócio:** O botão de editar tarefas fica oculto quando a tarefa está marcada como concluída.
-- **Internacionalização:** O sistema suporta PT e EN, com o Português como idioma padrão.
+- **Internacionalização:** O sistema suporta PT e EN.
 - **Markdown:** As descrições das tarefas suportam formatação Markdown estilizada.
-- **UX:** Criação de tarefas centralizada em um Modal acessível.
+- **UX:** Layout Dashboard com Sidebar e Modais.

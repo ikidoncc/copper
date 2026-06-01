@@ -4,11 +4,13 @@ Uma aplicação de lista de tarefas moderna e minimalista, construída com **Rea
 
 ## ✨ Funcionalidades
 
+- 📋 **Layout Dashboard:** Sidebar lateral para navegação e filtros, com área principal dinâmica.
 - 📝 **Modelo de Tarefa Rico:** Título, Descrição (com suporte a **Markdown**), Datas e Tags.
-- ✅ **CRUD Completo:** Adicionar, listar, editar e remover tarefas (com edição de todos os campos).
+- ✨ **Cadastro via Modal:** Interface limpa que utiliza modais para adição de novas tarefas.
+- ✅ **CRUD Completo:** Adicionar, listar, editar e remover tarefas (com edição integrada).
 - 🛡️ **Segurança:** Confirmação antes de excluir tarefas para evitar erros acidentais.
 - 🔍 **Pesquisa Global:** Encontre tarefas rapidamente pesquisando por título, descrição, tags ou datas.
-- 🔍 **Filtros Avançados:** Filtre por status (Ativas/Concluídas) e por Tags específicas.
+- 🔍 **Filtros Avançados:** Filtre por status (Ativas/Concluídas), Tags e Datas (Hoje, Atrasadas, Próximas).
 - 📅 **Gestão de Datas:** Acompanhe datas de início, término e conclusão automática.
 - 🌓 **Temas Dinâmicos:** Suporte a Dark Mode (Rosé Pine Moon) e Light Mode (Rosé Pine Dawn).
 - 🌐 **Internacionalização:** Suporte completo a Português (PT) e Inglês (EN).
@@ -18,7 +20,7 @@ Uma aplicação de lista de tarefas moderna e minimalista, construída com **Rea
 
 - **Core:** [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
 - **Build Tool:** [Vite](https://vitejs.dev/)
-- **Estilização:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Estilização:** [Tailwind CSS v4](https://tailwindcss.com/) + [@tailwindcss/typography](https://github.com/tailwindlabs/tailwindcss-typography)
 - **Markdown:** [React Markdown](https://github.com/remarkjs/react-markdown)
 - **Ícones:** [Lucide React](https://lucide.dev/)
 - **Testes:** [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
@@ -44,11 +46,10 @@ pnpm dev
 ## 🧪 Estratégia de Testes
 
 O projeto segue o ciclo **Red-Green-Refactor**. Os testes validam:
-- Criação e edição de tarefas complexas (todos os campos).
-- Renderização de Markdown nas descrições.
-- Funcionalidade de pesquisa global e filtros combinados.
-- Alternância de temas e idiomas.
-- Comportamento da UI e acessibilidade.
+- Fluxos completos de CRUD utilizando modais e interfaces de card.
+- Lógicas de filtragem temporal e busca global.
+- Renderização de Markdown e estilização Typography.
+- Alternância de temas, idiomas e persistência de acessibilidade.
 
 ---
 Desenvolvido com ❤️ e foco em qualidade de código.

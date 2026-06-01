@@ -228,28 +228,61 @@ function App() {
   })
 
   return (
-    <div className="min-h-screen bg-rose-base text-rose-text p-8 font-sans transition-colors duration-300">
-      <div className="max-w-2xl mx-auto">
-        <div className="flex justify-end gap-2 mb-4">
-          <button
-            onClick={toggleLang}
-            className="p-2 rounded-full hover:bg-rose-surface transition-colors border border-rose-muted/20 text-rose-pine"
-            aria-label={t.toggleLang}
-          >
-            <Languages size={20} />
-          </button>
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-rose-surface transition-colors border border-rose-muted/20 text-rose-gold"
-            aria-label={t.toggleTheme}
-          >
-            {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
-          </button>
+    <div className="flex h-screen w-full overflow-hidden bg-rose-base text-rose-text font-sans transition-colors duration-300">
+      {/* SIDEBAR */}
+      <aside className="w-64 bg-rose-surface border-r border-rose-overlay flex flex-col shrink-0">
+        <div className="p-6 border-b border-rose-overlay">
+          <h1 className="text-2xl font-bold text-rose-iris tracking-tight flex items-center gap-2">
+            <LayoutList size={24} /> {t.title}
+          </h1>
         </div>
 
-        <h1 className="text-4xl font-bold mb-8 text-center text-rose-iris tracking-tight">{t.title}</h1>
-        
-        <div className="flex gap-2 mb-8 items-center">
+        <nav className="flex-1 overflow-y-auto p-4 space-y-2">
+          {(['all', 'active', 'completed', 'today', 'overdue', 'upcoming'] as Filter[]).map((f) => {
+            const Icon = f === 'today' ? Clock : f === 'overdue' ? History : f === 'upcoming' ? CalendarClock : f === 'completed' ? CheckCircle2 : f === 'active' ? Circle : LayoutList
+            return (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                className={`w-full px-4 py-2.5 text-sm rounded-xl transition-all flex items-center gap-3 font-medium ${
+                  filter === f 
+                    ? 'bg-rose-iris text-rose-base shadow-lg shadow-rose-iris/20' 
+                    : 'text-rose-subtle hover:text-rose-text hover:bg-rose-base/50'
+                }`}
+                aria-label={t[f as keyof typeof t] as string}
+              >
+                <Icon size={18} />
+                {t[f as keyof typeof t] as string}
+              </button>
+            )
+          })}
+        </nav>
+
+        <div className="p-4 border-t border-rose-overlay space-y-2">
+          <div className="flex gap-2">
+            <button
+              onClick={toggleLang}
+              className="flex-1 p-2 rounded-xl hover:bg-rose-base/50 transition-colors border border-rose-overlay text-rose-pine flex items-center justify-center gap-2 text-xs font-bold"
+              aria-label={t.toggleLang}
+            >
+              <Languages size={16} /> {lang.toUpperCase()}
+            </button>
+            <button
+              onClick={toggleTheme}
+              className="flex-1 p-2 rounded-xl hover:bg-rose-base/50 transition-colors border border-rose-overlay text-rose-gold flex items-center justify-center gap-2 text-xs font-bold"
+              aria-label={t.toggleTheme}
+            >
+              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+              {theme.toUpperCase()}
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* MAIN CONTENT */}
+      <main className="flex-1 flex flex-col overflow-hidden">
+        {/* Header */}
+        <header className="p-6 border-b border-rose-overlay bg-rose-base/50 backdrop-blur-md flex items-center gap-4 shrink-0">
           <div className="relative flex-1">
             <div className="absolute left-3 top-1/2 -translate-y-1/2 text-rose-muted">
               <Search size={18} />
@@ -265,212 +298,205 @@ function App() {
           <button
             onClick={() => setIsCreateModalOpen(true)}
             aria-label={t.newTask}
-            className="p-2.5 bg-rose-pine text-rose-base rounded-xl hover:bg-rose-foam transition-colors shadow-sm flex items-center gap-2 font-bold px-4"
+            className="p-2.5 bg-rose-pine text-rose-base rounded-xl hover:bg-rose-foam transition-colors shadow-lg shadow-rose-pine/20 flex items-center gap-2 font-bold px-6 shrink-0"
           >
             <Plus size={20} />
-            <span className="hidden sm:inline text-sm">{t.newTask}</span>
+            <span className="hidden md:inline">{t.newTask}</span>
           </button>
-        </div>
+        </header>
 
-        <div className="flex flex-col items-center gap-4 mb-8">
-          <div className="flex flex-wrap justify-center gap-2">
-            {(['all', 'active', 'completed', 'today', 'overdue', 'upcoming'] as Filter[]).map((f) => {
-              const Icon = f === 'today' ? Clock : f === 'overdue' ? History : f === 'upcoming' ? CalendarClock : LayoutList
-              return (
-                <button
-                  key={f}
-                  onClick={() => setFilter(f)}
-                  className={`px-4 py-1.5 text-xs rounded-full transition-colors flex items-center gap-2 ${
-                    filter === f 
-                      ? 'bg-rose-iris text-rose-base' 
-                      : 'bg-rose-surface text-rose-subtle hover:text-rose-text border border-rose-muted/20 shadow-sm'
-                  }`}
-                  aria-label={t[f as keyof typeof t] as string}
-                >
-                  {f !== 'all' && f !== 'active' && f !== 'completed' && <Icon size={14} />}
-                  {t[f as keyof typeof t] as string}
+        {/* Content Area */}
+        <div className="flex-1 overflow-y-auto p-6">
+          <div className="max-w-4xl mx-auto space-y-6">
+            {activeTag && (
+              <div className="flex items-center gap-2 px-4 py-1.5 bg-rose-pine/10 text-rose-pine text-xs rounded-full border border-rose-pine/20 self-start w-fit">
+                <Tag size={14} />
+                <span className="font-bold uppercase tracking-wider">{activeTag}</span>
+                <button onClick={() => setActiveTag(null)} aria-label={t.clearTagFilter} className="hover:bg-rose-pine/20 rounded-full p-0.5">
+                  <X size={14} />
                 </button>
-              )
-            })}
-          </div>
+              </div>
+            )}
 
-          {activeTag && (
-            <div className="flex items-center gap-2 px-3 py-1 bg-rose-pine/10 text-rose-pine text-xs rounded-full border border-rose-pine/20">
-              <Tag size={12} />
-              <span>{activeTag}</span>
-              <button onClick={() => setActiveTag(null)} aria-label={t.clearTagFilter}>
-                <X size={12} />
-              </button>
-            </div>
-          )}
-        </div>
-
-        <ul className="space-y-4">
-          {filteredTasks.map((task) => (
-            <li 
-              key={task.id} 
-              className={`bg-rose-surface border border-rose-overlay rounded-xl p-4 shadow-sm transition-all ${
-                task.completed ? 'completed opacity-60' : ''
-              }`}
-            >
-              {confirmingDeleteId === task.id ? (
-                <div className="flex items-center justify-between gap-4 py-2">
-                  <span className="text-sm font-medium text-rose-love flex items-center gap-2">
-                    <AlertTriangle size={18} /> {t.deleteConfirm.replace('{task}', task.title)}
-                  </span>
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => removeTask(task.id)}
-                      aria-label={t.confirm}
-                      className="px-4 py-1.5 bg-rose-love text-rose-base text-xs font-bold rounded-lg hover:bg-rose-love/90 transition-colors"
-                    >
-                      {t.confirm}
-                    </button>
-                    <button
-                      onClick={() => setConfirmingDeleteId(null)}
-                      aria-label={t.cancel}
-                      className="px-4 py-1.5 bg-rose-muted/20 text-rose-text text-xs font-bold rounded-lg hover:bg-rose-muted/30 transition-colors"
-                    >
-                      {t.cancel}
-                    </button>
-                  </div>
-                </div>
-              ) : editingId === task.id ? (
-                <div className="space-y-4">
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      placeholder={t.taskTitle}
-                      value={editingTitle}
-                      onChange={(e) => setEditingTitle(e.target.value)}
-                      autoFocus
-                      className="flex-1 px-3 py-2 rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
-                    />
-                    <button onClick={saveEdit} aria-label={t.saveEdit} className="p-2 text-rose-pine hover:bg-rose-pine/10 rounded-lg">
-                      <Check size={20} />
-                    </button>
-                    <button onClick={() => setEditingId(null)} aria-label={t.cancelEdit} className="p-2 text-rose-love hover:bg-rose-love/10 rounded-lg">
-                      <X size={20} />
-                    </button>
-                  </div>
-                  <textarea
-                    placeholder={t.description}
-                    value={editingDescription}
-                    onChange={(e) => setEditingDescription(e.target.value)}
-                    className="w-full px-4 py-2 rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors resize-none h-20 text-sm"
-                  />
-                  <div className="flex gap-4">
-                    <div className="flex-1">
-                      <label className="block text-[10px] text-rose-muted mb-1 ml-1 uppercase font-bold" htmlFor="edit-start-date">{t.startDate}</label>
-                      <input
-                        id="edit-start-date"
-                        type="date"
-                        value={editingStartDate}
-                        onChange={(e) => setEditingStartDate(e.target.value)}
-                        className="w-full px-3 py-1.5 text-sm rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <label className="block text-[10px] text-rose-muted mb-1 ml-1 uppercase font-bold" htmlFor="edit-end-date">{t.endDate}</label>
-                      <input
-                        id="edit-end-date"
-                        type="date"
-                        value={editingEndDate}
-                        onChange={(e) => setEditingEndDate(e.target.value)}
-                        className="w-full px-3 py-1.5 text-sm rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
-                      />
-                    </div>
-                  </div>
-                  <input
-                    type="text"
-                    placeholder={t.tagsPlaceholder}
-                    value={editingTags}
-                    onChange={(e) => setEditingTags(e.target.value)}
-                    className="w-full px-3 py-1.5 text-sm rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
-                  />
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-3 flex-1 min-w-0">
-                      <button
-                        onClick={() => toggleTask(task.id)}
-                        aria-label={task.completed ? t.uncompleteTask : t.completeTask}
-                        className={`mt-1 shrink-0 transition-colors ${
-                          task.completed ? 'text-rose-foam' : 'text-rose-muted hover:text-rose-pine'
-                        }`}
-                      >
-                        {task.completed ? <CheckCircle2 size={22} /> : <Circle size={22} />}
-                      </button>
-                      <div className="min-w-0 flex-1">
-                        <h3 
-                          onClick={() => toggleTask(task.id)}
-                          className={`text-lg font-semibold truncate cursor-pointer select-none transition-all ${
-                            task.completed ? 'line-through text-rose-muted' : ''
-                          }`}
+            <ul className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {filteredTasks.map((task) => (
+                <li 
+                  key={task.id} 
+                  className={`bg-rose-surface border border-rose-overlay rounded-2xl p-5 shadow-sm transition-all hover:shadow-md ${
+                    task.completed ? 'completed opacity-60' : ''
+                  }`}
+                >
+                  {confirmingDeleteId === task.id ? (
+                    <div className="flex flex-col items-center justify-center gap-4 py-4 text-center">
+                      <div className="p-3 bg-rose-love/10 rounded-full text-rose-love">
+                        <AlertTriangle size={32} />
+                      </div>
+                      <p className="text-sm font-medium text-rose-text">
+                        {t.deleteConfirm.replace('{task}', task.title)}
+                      </p>
+                      <div className="flex gap-2 w-full">
+                        <button
+                          onClick={() => setConfirmingDeleteId(null)}
+                          aria-label={t.cancel}
+                          className="flex-1 px-4 py-2 bg-rose-base border border-rose-overlay text-rose-text text-xs font-bold rounded-xl hover:bg-rose-overlay transition-colors"
                         >
-                          {task.title}
-                        </h3>
-                        {task.description && (
-                          <div className={`text-sm text-rose-subtle mt-1 prose prose-rose max-w-none prose-sm ${task.completed ? 'line-through opacity-50' : ''}`}>
-                            <ReactMarkdown>{task.description}</ReactMarkdown>
+                          {t.cancel}
+                        </button>
+                        <button
+                          onClick={() => removeTask(task.id)}
+                          aria-label={t.confirm}
+                          className="flex-1 px-4 py-2 bg-rose-love text-rose-base text-xs font-bold rounded-xl hover:bg-rose-love/90 transition-colors shadow-lg shadow-rose-love/20"
+                        >
+                          {t.confirm}
+                        </button>
+                      </div>
+                    </div>
+                  ) : editingId === task.id ? (
+                    <div className="space-y-4">
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          placeholder={t.taskTitle}
+                          value={editingTitle}
+                          onChange={(e) => setEditingTitle(e.target.value)}
+                          autoFocus
+                          className="flex-1 px-3 py-2 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors font-bold"
+                        />
+                      </div>
+                      <textarea
+                        placeholder={t.description}
+                        value={editingDescription}
+                        onChange={(e) => setEditingDescription(e.target.value)}
+                        className="w-full px-4 py-2 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors resize-none h-24 text-sm"
+                      />
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-[10px] text-rose-muted mb-1 ml-1 uppercase font-bold tracking-widest">{t.startDate}</label>
+                          <input
+                            type="date"
+                            value={editingStartDate}
+                            onChange={(e) => setEditingStartDate(e.target.value)}
+                            className="w-full px-3 py-2 text-xs rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] text-rose-muted mb-1 ml-1 uppercase font-bold tracking-widest">{t.endDate}</label>
+                          <input
+                            type="date"
+                            value={editingEndDate}
+                            onChange={(e) => setEditingEndDate(e.target.value)}
+                            className="w-full px-3 py-2 text-xs rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                          />
+                        </div>
+                      </div>
+                      <input
+                        type="text"
+                        placeholder={t.tagsPlaceholder}
+                        value={editingTags}
+                        onChange={(e) => setEditingTags(e.target.value)}
+                        className="w-full px-3 py-2 text-xs rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                      />
+                      <div className="flex gap-2 pt-2">
+                        <button onClick={() => setEditingId(null)} aria-label={t.cancelEdit} className="flex-1 py-2 text-xs font-bold border border-rose-overlay rounded-xl hover:bg-rose-base transition-colors">
+                          {t.cancel.toUpperCase()}
+                        </button>
+                        <button onClick={saveEdit} aria-label={t.saveEdit} className="flex-1 py-2 text-xs font-bold bg-rose-pine text-rose-base rounded-xl hover:bg-rose-foam transition-colors shadow-lg">
+                          {t.confirm.toUpperCase()}
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="space-y-4 h-full flex flex-col">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-start gap-3 flex-1 min-w-0">
+                          <button
+                            onClick={() => toggleTask(task.id)}
+                            aria-label={task.completed ? t.uncompleteTask : t.completeTask}
+                            className={`mt-1 shrink-0 transition-all ${
+                              task.completed ? 'text-rose-foam scale-110' : 'text-rose-muted hover:text-rose-pine hover:scale-110'
+                            }`}
+                          >
+                            {task.completed ? <CheckCircle2 size={24} /> : <Circle size={24} />}
+                          </button>
+                          <div className="min-w-0 flex-1">
+                            <h3 
+                              onClick={() => toggleTask(task.id)}
+                              className={`text-lg font-bold leading-tight truncate cursor-pointer select-none transition-all ${
+                                task.completed ? 'line-through text-rose-muted italic' : 'text-rose-text'
+                              }`}
+                            >
+                              {task.title}
+                            </h3>
+                          </div>
+                        </div>
+                        <div className="flex gap-1 shrink-0">
+                          {!task.completed && (
+                            <button onClick={() => startEditing(task)} aria-label={t.editTask} className="p-2 text-rose-subtle hover:bg-rose-pine/10 hover:text-rose-pine rounded-xl transition-all">
+                              <Edit2 size={18} />
+                            </button>
+                          )}
+                          <button onClick={() => setConfirmingDeleteId(task.id)} aria-label={t.removeTask} className="p-2 text-rose-love hover:bg-rose-love/10 rounded-xl transition-all">
+                            <Trash2 size={18} />
+                          </button>
+                        </div>
+                      </div>
+
+                      {task.description && (
+                        <div className={`flex-1 text-sm text-rose-subtle prose prose-rose max-w-none prose-sm line-clamp-3 ${task.completed ? 'opacity-50' : ''}`}>
+                          <ReactMarkdown>{task.description}</ReactMarkdown>
+                        </div>
+                      )}
+
+                      <div className="pt-2 mt-auto border-t border-rose-overlay/50 space-y-3">
+                        {(task.startDate || task.endDate || task.completionDate) && (
+                          <div className="flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-rose-muted uppercase tracking-widest font-bold">
+                            {task.startDate && (
+                              <span className="flex items-center gap-1"><Calendar size={12} /> {task.startDate}</span>
+                            )}
+                            {task.endDate && (
+                              <span className={`flex items-center gap-1 ${!task.completed && task.endDate < new Date().toISOString().split('T')[0] ? 'text-rose-love' : ''}`}>
+                                <LayoutList size={12} /> {task.endDate}
+                              </span>
+                            )}
+                            {task.completionDate && (
+                              <span className="flex items-center gap-1 text-rose-foam"><Check size={12} /> {task.completionDate}</span>
+                            )}
+                          </div>
+                        )}
+
+                        {task.tags.length > 0 && (
+                          <div className="flex flex-wrap gap-2">
+                            {task.tags.map(tag => (
+                              <button
+                                key={tag}
+                                onClick={() => setActiveTag(tag)}
+                                className="px-2.5 py-0.5 bg-rose-overlay text-rose-subtle text-[10px] font-bold rounded-full hover:text-rose-text hover:bg-rose-muted/20 transition-all flex items-center gap-1 uppercase tracking-wider"
+                              >
+                                <Tag size={10} /> {tag}
+                              </button>
+                            ))}
                           </div>
                         )}
                       </div>
                     </div>
-                    <div className="flex gap-1 shrink-0">
-                      {!task.completed && (
-                        <button onClick={() => startEditing(task)} aria-label={t.editTask} className="p-2 text-rose-subtle hover:bg-rose-subtle/10 rounded-lg transition-colors">
-                          <Edit2 size={18} />
-                        </button>
-                      )}
-                      <button onClick={() => setConfirmingDeleteId(task.id)} aria-label={t.removeTask} className="p-2 text-rose-love hover:bg-rose-love/10 rounded-lg transition-colors">
-                        <Trash2 size={18} />
-                      </button>
-                    </div>
-                  </div>
-
-                  {(task.startDate || task.endDate || task.completionDate) && (
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-rose-muted uppercase tracking-wider font-bold">
-                      {task.startDate && (
-                        <span className="flex items-center gap-1"><Calendar size={12} /> {task.startDate}</span>
-                      )}
-                      {task.endDate && (
-                        <span className={`flex items-center gap-1 ${!task.completed && task.endDate < new Date().toISOString().split('T')[0] ? 'text-rose-love' : ''}`}>
-                          <LayoutList size={12} /> {task.endDate}
-                        </span>
-                      )}
-                      {task.completionDate && (
-                        <span className="flex items-center gap-1 text-rose-foam"><Check size={12} /> {task.completionDate}</span>
-                      )}
-                    </div>
                   )}
-
-                  {task.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                      {task.tags.map(tag => (
-                        <button
-                          key={tag}
-                          onClick={() => setActiveTag(tag)}
-                          className="px-2 py-0.5 bg-rose-overlay text-rose-subtle text-[10px] font-bold rounded hover:text-rose-text transition-colors flex items-center gap-1"
-                        >
-                          <Tag size={10} /> {tag}
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                </li>
+              ))}
+            </ul>
+            
+            {filteredTasks.length === 0 && (
+              <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
+                <div className="p-6 bg-rose-surface rounded-full text-rose-muted/20 border border-rose-overlay">
+                  <LayoutList size={64} />
                 </div>
-              )}
-            </li>
-          ))}
-        </ul>
-        
-        {filteredTasks.length === 0 && (
-          <p className="text-center text-rose-muted mt-8 italic">
-            {tasks.length === 0 ? t.startHint : t.noTasks}
-          </p>
-        )}
-      </div>
+                <p className="text-lg text-rose-muted italic max-w-xs">
+                  {tasks.length === 0 ? t.startHint : t.noTasks}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </main>
 
       {/* CREATE TASK MODAL */}
       {isCreateModalOpen && (
@@ -503,7 +529,7 @@ function App() {
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   autoFocus
-                  className="w-full px-4 py-2.5 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                  className="w-full px-4 py-2.5 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors font-bold"
                 />
               </div>
 
@@ -513,7 +539,7 @@ function App() {
                   placeholder={t.description}
                   value={descriptionValue}
                   onChange={(e) => setDescriptionValue(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors resize-none h-32"
+                  className="w-full px-4 py-2.5 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors resize-none h-32 text-sm"
                 />
               </div>
 
@@ -549,7 +575,7 @@ function App() {
                   placeholder={t.tagsPlaceholder}
                   value={tagsValue}
                   onChange={(e) => setTagsValue(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                  className="w-full px-4 py-2 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
                 />
               </div>
             </div>
@@ -563,7 +589,7 @@ function App() {
               </button>
               <button
                 onClick={addTask}
-                className="flex-1 px-4 py-2.5 bg-rose-pine text-rose-base font-bold rounded-xl hover:bg-rose-foam transition-colors shadow-lg"
+                className="flex-1 px-4 py-2.5 bg-rose-pine text-rose-base font-bold rounded-xl hover:bg-rose-foam transition-colors shadow-lg shadow-rose-pine/30"
               >
                 {t.addButton}
               </button>
