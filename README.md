@@ -1,73 +1,58 @@
-# React + TypeScript + Vite
+# 🌲 Rosé Pine TODO List - React + TDD
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Uma aplicação de lista de tarefas moderna e minimalista, construída com **React 19**, **Vite** e **Tailwind CSS v4**, seguindo rigorosamente as práticas de **TDD (Test-Driven Development)**.
 
-Currently, two official plugins are available:
+## ✨ Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- ✅ **CRUD Completo:** Adicionar, listar, editar e remover tarefas.
+- 🛡️ **Segurança:** Confirmação antes de excluir tarefas para evitar erros acidentais.
+- 🔍 **Filtros Inteligentes:** Visualize todas as tarefas, apenas as ativas ou apenas as concluídas.
+- 🌓 **Temas Dinâmicos:** Suporte a Dark Mode (Rosé Pine Moon) e Light Mode (Rosé Pine Dawn) com troca manual.
+- 🌐 **Internacionalização:** Suporte completo a Português (PT) e Inglês (EN).
+- 🎨 **Design Elegante:** Interface polida utilizando a paleta de cores Rosé Pine e ícones da Lucide React.
+- 🧪 **TDD Nativo:** 100% das funcionalidades cobertas por testes automatizados.
 
-## React Compiler
+## 🛠️ Stack Tecnológica
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Core:** [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- **Build Tool:** [Vite](https://vitejs.dev/)
+- **Estilização:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Ícones:** [Lucide React](https://lucide.dev/)
+- **Testes:** [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
+- **Gerenciador de Pacotes:** [pnpm](https://pnpm.io/)
 
-## Expanding the ESLint configuration
+## 🚀 Como Começar
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Pré-requisitos
+- Node.js (v18+)
+- pnpm
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Instalação
+1. Clone o repositório
+2. Instale as dependências:
+   ```bash
+   pnpm install
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Scripts Disponíveis
+- `pnpm dev`: Inicia o servidor de desenvolvimento.
+- `pnpm test`: Executa os testes automatizados (Vitest).
+- `pnpm build`: Gera o build de produção.
+- `pnpm lint`: Executa a verificação do ESLint.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🧪 Estratégia de Testes
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+O projeto segue o ciclo **Red-Green-Refactor**:
+1. Escrevemos um teste que falha para a nova funcionalidade.
+2. Implementamos o código mínimo para o teste passar.
+3. Refatoramos o código mantendo a integridade dos testes.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Os testes cobrem interações do usuário, mudanças de estado, persistência de UI (filtros/temas) e acessibilidade (`aria-labels`).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🎨 Paleta de Cores (Rosé Pine)
+Este projeto utiliza a estética [Rosé Pine](https://rosepinetheme.com/):
+- **Dawn:** Para um visual claro e relaxante.
+- **Moon:** Para um dark mode focado em produtividade e conforto visual.
+
+---
+Desenvolvido com ❤️ e foco em qualidade de código.
