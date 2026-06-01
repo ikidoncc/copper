@@ -23,11 +23,11 @@ Para cada nova funcionalidade, seguiremos o ciclo **Red-Green-Refactor**:
 
 ## 📋 Requisitos do Projeto
 
-1.  [x] Adicionar uma nova tarefa (Título, Descrição, Datas, Tags).
-2.  [x] Listar tarefas existentes.
+1.  [x] Adicionar uma nova tarefa via Modal (Título, Descrição, Datas, Tags).
+2.  [x] Listar tarefas existentes com layout de cards.
 3.  [x] Marcar tarefa como concluída (Data de conclusão automática).
 4.  [x] Remover uma tarefa (com confirmação).
-5.  [x] Editar uma tarefa (Todos os campos suportados).
+5.  [x] Editar uma tarefa (Interface integrada ao card).
 6.  [x] Filtrar tarefas (Status, Tags e Datas: Hoje, Atrasadas, Próximas).
 7.  [x] Suporte a multi-idioma (Português/Inglês).
 8.  [x] Suporte a Markdown estilizado na descrição das tarefas.
@@ -63,5 +63,5 @@ Os testes devem ser criados no diretório `src/components/ComponentName/__tests_
 - Garanta que todos os testes passem antes de solicitar uma nova implementação.
 - **Regra de Negócio:** O botão de editar tarefas fica oculto quando a tarefa está marcada como concluída.
 - **Internacionalização:** O sistema suporta PT e EN, com o Português como idioma padrão.
-- **Markdown:** As descrições das tarefas suportam formatação Markdown estilizada com `@tailwindcss/typography`.
-- **Filtros Avançados:** Filtros dinâmicos baseados em datas relativas (Hoje, Ontem/Atrasadas, Amanhã+/Próximas).
+- **Markdown:** As descrições das tarefas suportam formatação Markdown estilizada.
+- **UX:** Criação de tarefas centralizada em um Modal acessível.

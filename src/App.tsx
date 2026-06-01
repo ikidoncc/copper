@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Sun, Moon, Trash2, Edit2, Check, X, AlertTriangle, Circle, CheckCircle2, Languages, ChevronDown, ChevronUp, Tag, Calendar, LayoutList, Search, Clock, History, CalendarClock } from 'lucide-react'
+import { Sun, Moon, Trash2, Edit2, Check, X, AlertTriangle, Circle, CheckCircle2, Languages, Tag, Calendar, LayoutList, Search, Clock, History, CalendarClock, Plus } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 
 interface Task {
@@ -20,6 +20,7 @@ const translations = {
   pt: {
     title: 'Lista de Tarefas',
     placeholder: 'Adicionar nova tarefa',
+    taskTitle: 'Título',
     addButton: 'Adicionar',
     all: 'Todas',
     active: 'Ativas',
@@ -46,11 +47,13 @@ const translations = {
     endDate: 'Término',
     tagsPlaceholder: 'Tags (separadas por vírgula)',
     clearTagFilter: 'Limpar filtro de tag',
-    searchPlaceholder: 'Pesquisar por título, descrição, tag ou data...'
+    searchPlaceholder: 'Pesquisar...',
+    newTask: 'Nova Tarefa'
   },
   en: {
     title: 'TODO List',
     placeholder: 'Add new task',
+    taskTitle: 'Title',
     addButton: 'Add',
     all: 'All',
     active: 'Active',
@@ -77,21 +80,25 @@ const translations = {
     endDate: 'End',
     tagsPlaceholder: 'Tags (comma separated)',
     clearTagFilter: 'Clear tag filter',
-    searchPlaceholder: 'Search by title, description, tag or date...'
+    searchPlaceholder: 'Search...',
+    newTask: 'New Task'
   }
 }
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([])
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
+  
+  // Create state
   const [inputValue, setInputValue] = useState('')
   const [descriptionValue, setDescriptionValue] = useState('')
   const [startDateValue, setStartDateValue] = useState('')
   const [endDateValue, setEndDateValue] = useState('')
   const [tagsValue, setTagsValue] = useState('')
-  const [isExpanded, setIsExpanded] = useState(false)
   
   const [searchValue, setSearchValue] = useState('')
   
+  // Edit state
   const [editingId, setEditingId] = useState<number | null>(null)
   const [editingTitle, setEditingTitle] = useState('')
   const [editingDescription, setEditingDescription] = useState('')
@@ -143,7 +150,7 @@ function App() {
       setStartDateValue('')
       setEndDateValue('')
       setTagsValue('')
-      setIsExpanded(false)
+      setIsCreateModalOpen(false)
     }
   }
 
@@ -242,85 +249,27 @@ function App() {
 
         <h1 className="text-4xl font-bold mb-8 text-center text-rose-iris tracking-tight">{t.title}</h1>
         
-        <div className="bg-rose-surface p-4 rounded-xl border border-rose-muted/10 shadow-sm mb-8">
-          <div className="flex gap-2 mb-4">
+        <div className="flex gap-2 mb-8 items-center">
+          <div className="relative flex-1">
+            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-rose-muted">
+              <Search size={18} />
+            </div>
             <input
               type="text"
-              placeholder={t.placeholder}
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && !isExpanded && addTask()}
-              className="flex-1 px-4 py-2 rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+              placeholder={t.searchPlaceholder}
+              value={searchValue}
+              onChange={(e) => setSearchValue(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-rose-surface border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors text-sm shadow-sm"
             />
-            <button
-              onClick={() => setIsExpanded(!isExpanded)}
-              aria-label={t.moreDetails}
-              className="p-2 text-rose-subtle hover:bg-rose-base rounded-lg border border-rose-muted/20"
-            >
-              {isExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-            </button>
-            <button 
-              onClick={addTask}
-              className="px-6 py-2 bg-rose-pine text-rose-base font-semibold rounded-lg hover:bg-rose-foam transition-colors"
-            >
-              {t.addButton}
-            </button>
           </div>
-
-          {isExpanded && (
-            <div className="space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
-              <textarea
-                placeholder={t.description}
-                value={descriptionValue}
-                onChange={(e) => setDescriptionValue(e.target.value)}
-                className="w-full px-4 py-2 rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors resize-none h-20"
-              />
-              <div className="flex gap-4">
-                <div className="flex-1">
-                  <label className="block text-xs text-rose-muted mb-1 ml-1" htmlFor="start-date">{t.startDate}</label>
-                  <input
-                    id="start-date"
-                    type="date"
-                    aria-label={t.startDate}
-                    value={startDateValue}
-                    onChange={(e) => setStartDateValue(e.target.value)}
-                    className="w-full px-4 py-2 rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
-                  />
-                </div>
-                <div className="flex-1">
-                  <label className="block text-xs text-rose-muted mb-1 ml-1" htmlFor="end-date">{t.endDate}</label>
-                  <input
-                    id="end-date"
-                    type="date"
-                    aria-label={t.endDate}
-                    value={endDateValue}
-                    onChange={(e) => setEndDateValue(e.target.value)}
-                    className="w-full px-4 py-2 rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
-                  />
-                </div>
-              </div>
-              <input
-                type="text"
-                placeholder={t.tagsPlaceholder}
-                value={tagsValue}
-                onChange={(e) => setTagsValue(e.target.value)}
-                className="w-full px-4 py-2 rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
-              />
-            </div>
-          )}
-        </div>
-
-        <div className="relative mb-6">
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-rose-muted">
-            <Search size={18} />
-          </div>
-          <input
-            type="text"
-            placeholder={t.searchPlaceholder}
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 rounded-lg bg-rose-surface border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors text-sm"
-          />
+          <button
+            onClick={() => setIsCreateModalOpen(true)}
+            aria-label={t.newTask}
+            className="p-2.5 bg-rose-pine text-rose-base rounded-xl hover:bg-rose-foam transition-colors shadow-sm flex items-center gap-2 font-bold px-4"
+          >
+            <Plus size={20} />
+            <span className="hidden sm:inline text-sm">{t.newTask}</span>
+          </button>
         </div>
 
         <div className="flex flex-col items-center gap-4 mb-8">
@@ -391,6 +340,7 @@ function App() {
                   <div className="flex gap-2">
                     <input
                       type="text"
+                      placeholder={t.taskTitle}
                       value={editingTitle}
                       onChange={(e) => setEditingTitle(e.target.value)}
                       autoFocus
@@ -521,6 +471,106 @@ function App() {
           </p>
         )}
       </div>
+
+      {/* CREATE TASK MODAL */}
+      {isCreateModalOpen && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-rose-base/80 backdrop-blur-sm animate-in fade-in duration-200"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="bg-rose-surface border border-rose-muted/20 w-full max-w-lg rounded-2xl shadow-2xl p-6 space-y-6 animate-in zoom-in-95 duration-200">
+            <div className="flex justify-between items-center border-b border-rose-muted/10 pb-4">
+              <h2 className="text-xl font-bold text-rose-iris flex items-center gap-2">
+                <Plus size={24} /> {t.newTask}
+              </h2>
+              <button 
+                onClick={() => setIsCreateModalOpen(false)}
+                className="p-1 hover:bg-rose-muted/10 rounded-full transition-colors"
+                aria-label={t.cancel}
+              >
+                <X size={24} />
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-rose-subtle uppercase ml-1" htmlFor="modal-title">{t.taskTitle}</label>
+                <input
+                  id="modal-title"
+                  type="text"
+                  placeholder={t.taskTitle}
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  autoFocus
+                  className="w-full px-4 py-2.5 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-rose-subtle uppercase ml-1">{t.description}</label>
+                <textarea
+                  placeholder={t.description}
+                  value={descriptionValue}
+                  onChange={(e) => setDescriptionValue(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors resize-none h-32"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-rose-subtle uppercase ml-1" htmlFor="start-date">{t.startDate}</label>
+                  <input
+                    id="start-date"
+                    type="date"
+                    aria-label={t.startDate}
+                    value={startDateValue}
+                    onChange={(e) => setStartDateValue(e.target.value)}
+                    className="w-full px-4 py-2 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-rose-subtle uppercase ml-1" htmlFor="end-date">{t.endDate}</label>
+                  <input
+                    id="end-date"
+                    type="date"
+                    aria-label={t.endDate}
+                    value={endDateValue}
+                    onChange={(e) => setEndDateValue(e.target.value)}
+                    className="w-full px-4 py-2 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-rose-subtle uppercase ml-1">{t.tagsPlaceholder.split(' ')[0]}</label>
+                <input
+                  type="text"
+                  placeholder={t.tagsPlaceholder}
+                  value={tagsValue}
+                  onChange={(e) => setTagsValue(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-3 pt-4 border-t border-rose-muted/10">
+              <button
+                onClick={() => setIsCreateModalOpen(false)}
+                className="flex-1 px-4 py-2.5 border border-rose-muted text-rose-text font-bold rounded-xl hover:bg-rose-muted/10 transition-colors"
+              >
+                {t.cancel}
+              </button>
+              <button
+                onClick={addTask}
+                className="flex-1 px-4 py-2.5 bg-rose-pine text-rose-base font-bold rounded-xl hover:bg-rose-foam transition-colors shadow-lg"
+              >
+                {t.addButton}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
