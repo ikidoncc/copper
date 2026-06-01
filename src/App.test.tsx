@@ -81,7 +81,7 @@ describe('App - TODO List', () => {
     expect(screen.getByText(/Lista de Tarefas/i)).toBeInTheDocument()
   })
 
-  it('should edit an existing task title', async () => {
+  it('should edit all fields of an existing task', async () => {
     const user = userEvent.setup()
     render(<App />)
 
@@ -94,14 +94,43 @@ describe('App - TODO List', () => {
     const editButton = screen.getByLabelText(/editar tarefa/i)
     await user.click(editButton)
 
+    // Editar Título
     const editInput = screen.getByDisplayValue('Tarefa Original')
     await user.clear(editInput)
     await user.type(editInput, 'Tarefa Editada')
+
+    // Editar Descrição
+    const editDesc = screen.getByPlaceholderText(/descrição/i)
+    await user.type(editDesc, 'Nova Descrição')
+
+    // Editar Tags
+    const editTags = screen.getByPlaceholderText(/tags/i)
+    await user.type(editTags, 'tag1, tag2')
     
     const saveButton = screen.getByLabelText(/salvar edição/i)
     await user.click(saveButton)
 
     expect(screen.getByText('Tarefa Editada')).toBeInTheDocument()
+    expect(screen.getByText('Nova Descrição')).toBeInTheDocument()
+    expect(screen.getByText(/tag1/i)).toBeInTheDocument()
+    expect(screen.getByText(/tag2/i)).toBeInTheDocument()
+  })
+
+  it('should render markdown in the description', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.type(screen.getByPlaceholderText(/adicionar nova tarefa/i), 'Task with Markdown')
+    await user.click(screen.getByLabelText(/mais detalhes/i))
+    await user.type(screen.getByPlaceholderText(/descrição/i), '**Bold Text** and *Italic Text*')
+    await user.click(screen.getByRole('button', { name: /adicionar/i }))
+
+    // Verifica se os elementos markdown estão presentes (via seletores de tag se possível, ou apenas verificando o texto)
+    const boldText = screen.getByText('Bold Text')
+    expect(boldText.tagName).toBe('STRONG')
+    
+    const italicText = screen.getByText('Italic Text')
+    expect(italicText.tagName).toBe('EM')
   })
 
   it('should require confirmation before removing a task', async () => {

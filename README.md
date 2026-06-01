@@ -4,8 +4,8 @@ Uma aplicação de lista de tarefas moderna e minimalista, construída com **Rea
 
 ## ✨ Funcionalidades
 
-- 📝 **Modelo de Tarefa Expandido:** Agora com Título, Descrição, Datas e Tags.
-- ✅ **CRUD Completo:** Adicionar, listar, editar e remover tarefas.
+- 📝 **Modelo de Tarefa Rico:** Título, Descrição (com Markdown), Datas e Tags.
+- ✅ **CRUD Completo:** Adicionar, listar, editar e remover tarefas (com edição de todos os campos).
 - 🛡️ **Segurança:** Confirmação antes de excluir tarefas para evitar erros acidentais.
 - 🔍 **Filtros Avançados:** Filtre por status (Ativas/Concluídas) e por Tags específicas.
 - 📅 **Gestão de Datas:** Acompanhe datas de início, término e conclusão automática.
@@ -18,6 +18,7 @@ Uma aplicação de lista de tarefas moderna e minimalista, construída com **Rea
 - **Core:** [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
 - **Build Tool:** [Vite](https://vitejs.dev/)
 - **Estilização:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Markdown:** [React Markdown](https://github.com/remarkjs/react-markdown)
 - **Ícones:** [Lucide React](https://lucide.dev/)
 - **Testes:** [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
 - **Gerenciador de Pacotes:** [pnpm](https://pnpm.io/)
@@ -42,10 +43,11 @@ pnpm dev
 ## 🧪 Estratégia de Testes
 
 O projeto segue o ciclo **Red-Green-Refactor**. Os testes validam:
-- Criação de tarefas complexas (com tags e datas).
+- Criação e edição de tarefas complexas.
+- Renderização de Markdown nas descrições.
 - Lógica de filtragem combinada (status + tags).
 - Alternância de temas e idiomas.
-- Comportamento da UI (expansão de formulários, modais de confirmação).
+- Comportamento da UI e acessibilidade.
 
 ---
 Desenvolvido com ❤️ e foco em qualidade de código.

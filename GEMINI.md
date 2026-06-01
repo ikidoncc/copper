@@ -8,6 +8,7 @@ Este projeto é uma aplicação de lista de tarefas (TODO List) desenvolvida uti
 - **Build Tool:** Vite
 - **Estilização:** Tailwind CSS v4 (Rosé Pine Theme)
 - **Ícones:** Lucide React
+- **Markdown:** React Markdown
 - **Linguagem:** TypeScript
 - **Gerenciador de Pacotes:** pnpm
 - **Testes:** Vitest + React Testing Library + jsdom
@@ -22,13 +23,14 @@ Para cada nova funcionalidade, seguiremos o ciclo **Red-Green-Refactor**:
 
 ## 📋 Requisitos do Projeto
 
-1.  [x] Adicionar uma nova tarefa.
+1.  [x] Adicionar uma nova tarefa (Título, Descrição, Datas, Tags).
 2.  [x] Listar tarefas existentes.
-3.  [x] Marcar tarefa como concluída.
+3.  [x] Marcar tarefa como concluída (Data de conclusão automática).
 4.  [x] Remover uma tarefa (com confirmação).
-5.  [x] Editar uma tarefa.
-6.  [x] Filtrar tarefas (Todas, Ativas, Concluídas).
+5.  [x] Editar uma tarefa (Todos os campos suportados).
+6.  [x] Filtrar tarefas (Status e Tags).
 7.  [x] Suporte a multi-idioma (Português/Inglês).
+8.  [x] Suporte a Markdown na descrição das tarefas.
 
 ## 🚀 Como Executar
 
@@ -60,3 +62,4 @@ Os testes devem ser criados no diretório `src/components/ComponentName/__tests_
 - Garanta que todos os testes passem antes de solicitar uma nova implementação.
 - **Regra de Negócio:** O botão de editar tarefas fica oculto quando a tarefa está marcada como concluída.
 - **Internacionalização:** O sistema suporta PT e EN, com o Português como idioma padrão.
+- **Markdown:** As descrições das tarefas suportam formatação Markdown (negrito, itálico, listas, etc).

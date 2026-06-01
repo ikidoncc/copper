@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Sun, Moon, Trash2, Edit2, Check, X, AlertTriangle, Circle, CheckCircle2, Languages, ChevronDown, ChevronUp, Tag, Calendar, LayoutList } from 'lucide-react'
+import ReactMarkdown from 'react-markdown'
 
 interface Task {
   id: number
@@ -82,7 +83,11 @@ function App() {
   const [isExpanded, setIsExpanded] = useState(false)
   
   const [editingId, setEditingId] = useState<number | null>(null)
-  const [editingValue, setEditingValue] = useState('')
+  const [editingTitle, setEditingTitle] = useState('')
+  const [editingDescription, setEditingDescription] = useState('')
+  const [editingStartDate, setEditingStartDate] = useState('')
+  const [editingEndDate, setEditingEndDate] = useState('')
+  const [editingTags, setEditingTags] = useState('')
   
   const [confirmingDeleteId, setConfirmingDeleteId] = useState<number | null>(null)
   const [filter, setFilter] = useState<Filter>('all')
@@ -155,18 +160,28 @@ function App() {
 
   const startEditing = (task: Task) => {
     setEditingId(task.id)
-    setEditingValue(task.title)
+    setEditingTitle(task.title)
+    setEditingDescription(task.description || '')
+    setEditingStartDate(task.startDate || '')
+    setEditingEndDate(task.endDate || '')
+    setEditingTags(task.tags.join(', '))
   }
 
   const saveEdit = () => {
-    if (editingValue.trim() && editingId !== null) {
+    if (editingTitle.trim() && editingId !== null) {
       setTasks(
         tasks.map((task) =>
-          task.id === editingId ? { ...task, title: editingValue } : task
+          task.id === editingId ? { 
+            ...task, 
+            title: editingTitle,
+            description: editingDescription,
+            startDate: editingStartDate,
+            endDate: editingEndDate,
+            tags: editingTags.split(',').map(tag => tag.trim()).filter(tag => tag !== '')
+          } : task
         )
       )
       setEditingId(null)
-      setEditingValue('')
     }
   }
 
@@ -326,21 +341,57 @@ function App() {
                   </div>
                 </div>
               ) : editingId === task.id ? (
-                <div className="flex gap-2 items-center">
+                <div className="space-y-4">
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={editingTitle}
+                      onChange={(e) => setEditingTitle(e.target.value)}
+                      autoFocus
+                      className="flex-1 px-3 py-2 rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                    />
+                    <button onClick={saveEdit} aria-label={t.saveEdit} className="p-2 text-rose-pine hover:bg-rose-pine/10 rounded-lg">
+                      <Check size={20} />
+                    </button>
+                    <button onClick={() => setEditingId(null)} aria-label={t.cancelEdit} className="p-2 text-rose-love hover:bg-rose-love/10 rounded-lg">
+                      <X size={20} />
+                    </button>
+                  </div>
+                  <textarea
+                    placeholder={t.description}
+                    value={editingDescription}
+                    onChange={(e) => setEditingDescription(e.target.value)}
+                    className="w-full px-4 py-2 rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors resize-none h-20 text-sm"
+                  />
+                  <div className="flex gap-4">
+                    <div className="flex-1">
+                      <label className="block text-[10px] text-rose-muted mb-1 ml-1 uppercase font-bold" htmlFor="edit-start-date">{t.startDate}</label>
+                      <input
+                        id="edit-start-date"
+                        type="date"
+                        value={editingStartDate}
+                        onChange={(e) => setEditingStartDate(e.target.value)}
+                        className="w-full px-3 py-1.5 text-sm rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                      />
+                    </div>
+                    <div className="flex-1">
+                      <label className="block text-[10px] text-rose-muted mb-1 ml-1 uppercase font-bold" htmlFor="edit-end-date">{t.endDate}</label>
+                      <input
+                        id="edit-end-date"
+                        type="date"
+                        value={editingEndDate}
+                        onChange={(e) => setEditingEndDate(e.target.value)}
+                        className="w-full px-3 py-1.5 text-sm rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                      />
+                    </div>
+                  </div>
                   <input
                     type="text"
-                    value={editingValue}
-                    onChange={(e) => setEditingValue(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && saveEdit()}
-                    autoFocus
-                    className="flex-1 px-3 py-2 rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
+                    placeholder={t.tagsPlaceholder}
+                    value={editingTags}
+                    onChange={(e) => setEditingTags(e.target.value)}
+                    className="w-full px-3 py-1.5 text-sm rounded-lg bg-rose-base border border-rose-muted focus:outline-none focus:border-rose-pine transition-colors"
                   />
-                  <button onClick={saveEdit} aria-label={t.saveEdit} className="p-2 text-rose-pine hover:bg-rose-pine/10 rounded-lg">
-                    <Check size={20} />
-                  </button>
-                  <button onClick={() => setEditingId(null)} aria-label={t.cancelEdit} className="p-2 text-rose-love hover:bg-rose-love/10 rounded-lg">
-                    <X size={20} />
-                  </button>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -365,7 +416,9 @@ function App() {
                           {task.title}
                         </h3>
                         {task.description && (
-                          <p className="text-sm text-rose-subtle mt-1 line-clamp-2">{task.description}</p>
+                          <div className={`text-sm text-rose-subtle mt-1 prose prose-rose max-w-none prose-sm ${task.completed ? 'line-through opacity-50' : ''}`}>
+                            <ReactMarkdown>{task.description}</ReactMarkdown>
+                          </div>
                         )}
                       </div>
                     </div>
