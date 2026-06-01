@@ -5,6 +5,7 @@ Uma aplicação de lista de tarefas moderna e minimalista, construída com **Rea
 ## ✨ Funcionalidades
 
 - 📋 **Layout Dashboard:** Sidebar lateral para navegação e filtros, com área principal dinâmica.
+- 📊 **Dashboard de Estatísticas:** Visualize métricas de produtividade, total de tarefas e ranking de tags.
 - 📝 **Modelo de Tarefa Rico:** Título, Descrição (com suporte a **Markdown**), Datas e Tags.
 - ✨ **Cadastro via Modal:** Interface limpa que utiliza modais para adição de novas tarefas.
 - ✅ **CRUD Completo:** Adicionar, listar, editar e remover tarefas (com edição integrada).
@@ -46,10 +47,11 @@ pnpm dev
 ## 🧪 Estratégia de Testes
 
 O projeto segue o ciclo **Red-Green-Refactor**. Os testes validam:
-- Fluxos completos de CRUD utilizando modais e interfaces de card.
+- Fluxos completos de CRUD utilizando modais e cards.
+- Cálculos dinâmicos de estatísticas e métricas de produtividade.
 - Lógicas de filtragem temporal e busca global.
 - Renderização de Markdown e estilização Typography.
-- Alternância de temas, idiomas e persistência de acessibilidade.
+- Alternância de temas, idiomas e responsividade da Sidebar.
 
 ---
 Desenvolvido com ❤️ e foco em qualidade de código.

@@ -24,15 +24,17 @@ Para cada nova funcionalidade, seguiremos o ciclo **Red-Green-Refactor**:
 ## 📋 Requisitos do Projeto
 
 1.  [x] Layout Dashboard com Sidebar lateral (Navegação/Filtros).
-2.  [x] Adicionar uma nova tarefa via Modal (Título, Descrição, Datas, Tags).
-3.  [x] Listar tarefas existentes com layout de cards modernos.
-4.  [x] Marcar tarefa como concluída (Data de conclusão automática).
-5.  [x] Remover uma tarefa (com confirmação detalhada).
-6.  [x] Editar uma tarefa (Interface integrada ao card).
-7.  [x] Filtrar tarefas (Status, Tags e Datas: Hoje, Atrasadas, Próximas).
-8.  [x] Suporte a multi-idioma (Português/Inglês).
-9.  [x] Suporte a Markdown estilizado na descrição das tarefas.
-10. [x] Pesquisa global (Título, Descrição, Tag, Data).
+2.  [x] Dashboard de Estatísticas (Métricas de produtividade e Top Tags).
+3.  [x] Adicionar uma nova tarefa via Modal (Título, Descrição, Datas, Tags).
+4.  [x] Listar tarefas existentes com layout de cards modernos.
+5.  [x] Marcar tarefa como concluída (Data de conclusão automática).
+6.  [x] Remover uma tarefa (com confirmação detalhada).
+7.  [x] Editar uma tarefa (Interface integrada ao card).
+8.  [x] Filtrar tarefas (Status, Tags e Datas: Hoje, Atrasadas, Próximas).
+9.  [x] Suporte a multi-idioma (Português/Inglês).
+10. [x] Suporte a Markdown estilizado na descrição das tarefas.
+11. [x] Pesquisa global (Título, Descrição, Tag, Data).
+12. [x] Responsividade completa (Sidebar sobreposta no mobile).
 
 ## 🚀 Como Executar
 
@@ -65,4 +67,4 @@ Os testes devem ser criados no diretório `src/components/ComponentName/__tests_
 - **Regra de Negócio:** O botão de editar tarefas fica oculto quando a tarefa está marcada como concluída.
 - **Internacionalização:** O sistema suporta PT e EN.
 - **Markdown:** As descrições das tarefas suportam formatação Markdown estilizada.
-- **UX:** Layout Dashboard com Sidebar e Modais.
+- **UX:** Layout Dashboard com Sidebar responsiva e Modais.

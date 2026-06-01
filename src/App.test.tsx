@@ -226,4 +226,59 @@ describe('App - TODO List', () => {
     await user.click(screen.getByRole('button', { name: /hoje/i }))
     expect(screen.getByText('Tarefa Hoje')).toBeInTheDocument()
   })
+
+  it('should toggle between Task View and Stats View', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    // Inicialmente na Task View
+    expect(screen.getByPlaceholderText(/pesquisar/i)).toBeInTheDocument()
+
+    // Mudar para Stats View
+    const statsButton = screen.getByRole('button', { name: /estatísticas/i })
+    await user.click(statsButton)
+
+    // Barra de pesquisa deve sumir e título de estatísticas deve aparecer
+    expect(screen.queryByPlaceholderText(/pesquisar/i)).not.toBeInTheDocument()
+    expect(screen.getByText(/Dashboard de Estatísticas/i)).toBeInTheDocument()
+
+    // Voltar para Task View
+    const tasksButton = screen.getByRole('button', { name: /tarefas/i })
+    await user.click(tasksButton)
+    expect(screen.getByPlaceholderText(/pesquisar/i)).toBeInTheDocument()
+  })
+
+  it('should show correct statistics numbers', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    // Adicionar 2 tarefas (1 ativa, 1 concluída)
+    await user.click(screen.getByRole('button', { name: /nova tarefa/i }))
+    let m = screen.getByRole('dialog')
+    await user.type(within(m).getByPlaceholderText(/título/i), 'Task 1')
+    await user.click(within(m).getByRole('button', { name: /adicionar/i }))
+
+    await user.click(screen.getByRole('button', { name: /nova tarefa/i }))
+    m = screen.getByRole('dialog')
+    await user.type(within(m).getByPlaceholderText(/título/i), 'Task 2')
+    await user.click(within(m).getByRole('button', { name: /adicionar/i }))
+
+    const completeButtons = screen.getAllByLabelText(/concluir tarefa/i)
+    await user.click(completeButtons[0])
+
+    // Ir para Estatísticas
+    await user.click(screen.getByRole('button', { name: /estatísticas/i }))
+
+    // Verificar totais
+    expect(screen.getByText(/total de tarefas/i)).toBeInTheDocument()
+    expect(screen.getByText('2')).toBeInTheDocument() // Total
+    
+    // Verificar que o texto Concluídas aparece no dashboard
+    const completedLabels = screen.getAllByText(/concluídas/i)
+    expect(completedLabels.length).toBeGreaterThan(0)
+    
+    // Verificar os números (1 concluída, 1 pendente)
+    const counts = screen.getAllByText('1')
+    expect(counts.length).toBeGreaterThanOrEqual(2)
+  })
 })
